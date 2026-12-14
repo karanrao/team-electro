@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Electro Dash · Team Electro</title>
+<meta name="description" content="Electro Dash: steer Team Electro's car Vision MkIII down the track, collect gold coins and dodge potholes.">
+<link rel="icon" href="img/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0B0D0E;--deep:#006E8F;--cyan:#6DD3F8;--ice:#A0FFFF;--soft:#d6dde0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--black);color:#fff;font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:'Saira Condensed',sans-serif;text-transform:uppercase;margin:0;line-height:1}
+a{color:var(--ice)}
+.page{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:32px;align-items:center;padding:16px 24px}
+.side{display:flex;flex-direction:column;gap:18px;max-width:320px}
+.side.left{justify-self:end}.side.right{justify-self:start}
+.side p{color:var(--soft)}
+.legend{display:flex;gap:12px;align-items:center}
+.coin{flex:none;width:28px;height:28px;border-radius:50%;background:#e8b923;border:3px solid #fff2b0}
+.hole{flex:none;width:38px;height:24px;border-radius:50%;background:#121517;border:3px solid #3d464a}
+.best{border:1px solid #2a3236;border-radius:16px;padding:16px 18px}
+.best b{display:block;font:800 40px/1 'Saira Condensed',sans-serif}
+#stage{position:relative;height:calc(100vh - 32px);aspect-ratio:420/720;max-width:calc(100vw - 16px);border-radius:22px;overflow:hidden;border:1px solid #2a3236;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:10px;align-items:center;pointer-events:none}
+.hud>div{background:rgba(11,13,14,.85);border-radius:12px;padding:6px 12px}
+.hud .lbl{font-size:11px;font-weight:700;color:var(--ice);letter-spacing:.06em}
+.hud .sc{font:800 30px/1 'Saira Condensed',sans-serif}
+.bar{height:8px;background:#2a3236;border-radius:4px;margin-top:6px}.bar i{display:block;height:8px;width:0;background:var(--cyan);border-radius:4px}
+.hud button{pointer-events:auto;width:44px;height:44px;border:0;border-radius:12px;background:rgba(11,13,14,.85);color:#fff;font-size:18px;cursor:pointer;flex:none}
+.over{position:absolute;inset:0;background:rgba(11,13,14,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:28px}
+.over[hidden]{display:none}
+.over h1{font-size:clamp(44px,12vw,64px)}.over h1 span{color:var(--ice)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:10px;font:700 17px Figtree,sans-serif;border:2px solid transparent;cursor:pointer;text-decoration:none}
+.btn.go{background:var(--ice);color:var(--black)}.btn.go:hover{background:#fff}
+.btn.ghost{border-color:var(--ice);color:var(--ice);background:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:320px}
+.stats div{border:1px solid #2a3236;border-radius:12px;padding:10px}.stats b{display:block;font:800 30px/1 'Saira Condensed',sans-serif}.stats span{font-size:12px;color:var(--soft)}
+#count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 120px 'Saira Condensed',sans-serif;color:var(--ice);text-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media(max-width:980px){.page{grid-template-columns:1fr;padding:8px;justify-items:center}.side{display:none}#stage{height:calc(100vh - 16px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="side left">
+    <a href="index.html" style="font-weight:600;text-decoration:none">← Back to Team Electro</a>
+    <h1 style="font-size:72px;font-weight:800">Electro<br><span style="color:var(--ice)">Dash</span></h1>
+    <p>Drive Vision MkIII to the finish line. Collect gold coins, swerve round the potholes. Your score is the points you have when you cross the line.</p>
+    <div><h2 style="font-size:24px;color:var(--ice);margin-bottom:8px">How to steer</h2>
+      <p class="small"><b style="color:#fff">Keyboard:</b> ← → arrows or A and D. P or Esc pauses.</p>
+      <p class="small"><b style="color:#fff">Phone:</b> touch and drag, or hold the left or right side of the track.</p></div>
+  </div>
+
+  <div id="stage">
+    <canvas id="cv" width="420" height="720" aria-label="Electro Dash game track"></canvas>
+    <div class="hud">
+      <div><div class="lbl">SCORE</div><div class="sc" id="score">0</div></div>
+      <div style="flex:1"><div class="lbl">TO THE FINISH</div><div class="bar"><i id="prog"></i></div></div>
+      <button type="button" id="pauseBtn" aria-label="Pause">❚❚</button>
+    </div>
+    <div id="count" hidden></div>
+
+    <div class="over" id="startScr">
+      <img src="img/logo.jpg" alt="" style="width:84px;height:84px;border-radius:50%">
+      <h1>Electro <span>Dash</span></h1>
+      <img src="img/car.webp" alt="Vision MkIII" style="width:min(300px,80%);height:auto">
+      <p style="color:var(--soft);max-width:300px">Coins <b style="color:#e8b923">+10</b> · Potholes <b style="color:#ff8a80">−20</b><br>Same course every time. Beat your best!</p>
+      <button class="btn go" type="button" id="startBtn">Start race</button>
+    </div>
+    <div class="over" id="pauseScr" hidden>
+      <h1>Paused</h1>
+      <button class="btn go" type="button" id="resumeBtn">Resume</button>
+      <button class="btn ghost" type="button" id="restartBtn">Restart</button>
+    </div>
+    <div class="over" id="endScr" hidden>
+      <p style="color:var(--ice);font-weight:700;letter-spacing:.08em">FINISH!</p>
+      <h1 id="endTitle">Your score</h1>
+      <div style="font:800 84px/1 'Saira Condensed',sans-serif" id="endScore">0</div>
+      <p id="endBest" style="color:var(--soft)"></p>
+      <div class="stats"><div><b id="stCoins">0</b><span>coins</span></div><div><b id="stHoles">0</b><span>potholes hit</span></div><div><b id="stTime">0</b><span>seconds</span></div></div>
+      <button class="btn go" type="button" id="againBtn">Race again</button>
+      <a class="btn ghost" href="index.html">Back to Team Electro</a>
+    </div>
+  </div>
+
+  <div class="side right">
+    <h2 style="font-size:28px;color:var(--ice)">Scoring</h2>
+    <div class="legend"><span class="coin"></span><p><b style="color:#fff">Gold coin</b> +10 points</p></div>
+    <div class="legend"><span class="hole"></span><p><b style="color:#fff">Pothole</b> −20 points and a wobble</p></div>
+    <div class="best"><span style="font-size:12px;font-weight:700;color:var(--ice);letter-spacing:.06em">YOUR BEST</span><b id="bestSide">–</b><span style="font-size:13px;color:#9aa6ab">Saved on this device.</span></div>
+  </div>
+</div>
+
+<script>
+{
+const W=420,H=720,ROAD_L=50,ROAD_R=370,KERB=10,IN_L=ROAD_L+KERB,IN_R=ROAD_R-KERB,LANES=[110,210,310];
+const CAR_W=54,CAR_H=151,CAR_Y=H-190,COURSE=15000,COIN=10,HOLE=20,BEST_KEY='electroDashBest';
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const carImg=new Image();carImg.src='img/car-top.png';
+let dpr=1;
+function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1)*r.width/W;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);draw()}
+const ro=new ResizeObserver(resize);ro.observe(cv);
+
+/* same course every run: seeded random */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function buildCourse(){
+  const r=rng(15122026),items=[];let y=700;
+  while(y<COURSE-500){
+    const lane=Math.floor(r()*3),n=3+Math.floor(r()*3),type=r();
+    for(let i=0;i<n;i++)items.push({k:'c',x:LANES[lane],y:y+i*70});
+    const others=[0,1,2].filter(l=>l!==lane);
+    if(type<.45)items.push({k:'h',x:LANES[others[Math.floor(r()*2)]],y:y+40+Math.floor(r()*n)*70});
+    else if(type<.75){items.push({k:'h',x:LANES[others[0]],y:y+70});items.push({k:'h',x:LANES[others[1]],y:y+70+(r()<.5?0:140)})}
+    else items.push({k:'h',x:LANES[lane],y:y+n*70+60});
+    y+=n*70+200+Math.floor(r()*160);
+  }
+  return items;
+}
+let S;
+function reset(){S={dist:0,speed:250,x:LANES[1],vx:0,target:null,score:0,coins:0,holes:0,wob:0,slow:0,t:0,items:buildCourse(),fx:[],state:'ready',scroll:0};S.total=S.items.filter(i=>i.k==='c').length;$('score').textContent='0';$('prog').style.width='0%';draw()}
+
+/* input */
+const keys={};
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','a','d','A','D'].includes(e.key)){keys[e.key.toLowerCase()]=1;e.preventDefault()}
+  if((e.key==='p'||e.key==='P'||e.key==='Escape')&&S.state==='run')pause();
+  else if((e.key==='Escape'||e.key==='p'||e.key==='P')&&S.state==='paused')resume()});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
+const stage=$('stage');
+function px(e){const r=cv.getBoundingClientRect();return(e.clientX-r.left)/r.width*W}
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.over:not([hidden])'))return;S.target=px(e);stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(S.target!==null)S.target=px(e)});
+['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,()=>{S.target=null}));
+
+/* loop */
+let last=0,raf=0;
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(S.state==='run'){update(dt)}draw();raf=requestAnimationFrame(loop)}
+function update(dt){
+  S.t+=dt;
+  const top=Math.min(560,250+S.dist/40);S.speed+=(top*(S.slow>0?.6:1)-S.speed)*Math.min(1,dt*2.5);
+  S.slow=Math.max(0,S.slow-dt);S.wob=Math.max(0,S.wob-dt);
+  S.dist+=S.speed*dt;S.scroll=(S.scroll+S.speed*dt)%96;
+  const k=(keys.arrowleft||keys.a?-1:0)+(keys.arrowright||keys.d?1:0);
+  if(k)S.x+=k*430*dt;else if(S.target!==null){const d=S.target-S.x;S.x+=Math.sign(d)*Math.min(Math.abs(d),520*dt)}
+  S.x=Math.max(IN_L+CAR_W/2,Math.min(IN_R-CAR_W/2,S.x));
+  const cy=CAR_Y,hx=19,hy0=cy+12,hy1=cy+CAR_H-12;
+  for(const it of S.items){ if(it.done)continue;
+    const sy=CAR_Y+CAR_H/2-(it.y-S.dist);
+    if(sy>H+60)it.done=true;
+    if(sy<-60||sy>H+60)continue;
+    if(it.k==='c'){ if(Math.abs(it.x-S.x)<hx+14&&sy>hy0-14&&sy<hy1+14){it.done=true;S.score+=COIN;S.coins++;S.fx.push({x:it.x,y:sy,t:0,txt:'+10',c:'#ffe27a'})}}
+    else if(!it.hit&&Math.abs(it.x-S.x)<hx+24&&sy>hy0-12&&sy<hy1+12){it.hit=true;S.score=Math.max(0,S.score-HOLE);S.holes++;S.wob=.6;S.slow=.8;S.fx.push({x:S.x,y:CAR_Y,t:0,txt:'−20',c:'#ff8a80'});if(navigator.vibrate)try{navigator.vibrate(60)}catch(_){}}
+  }
+  S.fx.forEach(f=>f.t+=dt);S.fx=S.fx.filter(f=>f.t<.9);
+  $('score').textContent=S.score;$('prog').style.width=Math.min(100,S.dist/COURSE*100)+'%';
+  if(S.dist>=COURSE)finish();
+}
+
+/* drawing */
+function draw(){
+  if(!S)return;ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle='#1d3b2b';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#22452f';for(let y=-96+S.scroll;y<H;y+=96)ctx.fillRect(0,y,W,48);
+  ctx.fillStyle='#a3acb0';ctx.fillRect(ROAD_L,0,ROAD_R-ROAD_L,H);
+  for(let y=-48+(S.scroll%48);y<H;y+=48){ctx.fillStyle=(Math.floor((y-S.scroll)/24)&1)?'#ffffff':'#e63946';
+    for(const x of[ROAD_L,ROAD_R-KERB]){ctx.fillStyle='#e63946';ctx.fillRect(x,y,KERB,24);ctx.fillStyle='#ffffff';ctx.fillRect(x,y+24,KERB,24)}}
+  ctx.fillStyle='rgba(255,255,255,.9)';for(const lx of[160,260])for(let y=-60+(S.scroll%60);y<H;y+=60)ctx.fillRect(lx-2,y,4,30);
+  const fy=CAR_Y+CAR_H/2-(COURSE-S.dist);
+  if(fy>-40&&fy<H+40){for(let i=0;i<20;i++)for(let j=0;j<2;j++){ctx.fillStyle=(i+j)&1?'#0B0D0E':'#ffffff';ctx.fillRect(IN_L+i*15,fy+j*12,15,12)}
+    ctx.fillStyle='#0B0D0E';ctx.font="800 22px 'Saira Condensed',sans-serif";ctx.textAlign='center';ctx.fillText('FINISH',W/2,fy-10)}
+  for(const it of S.items){const sy=CAR_Y+CAR_H/2-(it.y-S.dist);if(sy<-50||sy>H+50)continue;
+    if(it.k==='c'){if(it.done)continue;ctx.beginPath();ctx.arc(it.x,sy,15,0,7);ctx.fillStyle='#e8b923';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff2b0';ctx.stroke();ctx.beginPath();ctx.arc(it.x,sy,8,0,7);ctx.strokeStyle='#b8860b';ctx.lineWidth=2;ctx.stroke()}
+    else{ctx.save();ctx.translate(it.x,sy);ctx.beginPath();ctx.ellipse(0,0,27,17,0,0,7);ctx.fillStyle='#3d464a';ctx.fill();ctx.beginPath();ctx.ellipse(0,1,22,13,0,0,7);ctx.fillStyle=it.hit?'#2a2f31':'#121517';ctx.fill();
+      ctx.strokeStyle='#5d676b';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-27,0);ctx.lineTo(-36,-5);ctx.moveTo(24,6);ctx.lineTo(34,10);ctx.stroke();ctx.restore()}}
+  ctx.save();ctx.translate(S.x,CAR_Y+CAR_H/2);if(S.wob>0)ctx.rotate(Math.sin(S.wob*30)*.12*S.wob/.6);
+  ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=12;ctx.shadowOffsetY=6;
+  if(carImg.complete&&carImg.naturalWidth)ctx.drawImage(carImg,-CAR_W/2,-CAR_H/2,CAR_W,CAR_H);else{ctx.fillStyle='#0B0D0E';ctx.fillRect(-CAR_W/2,-CAR_H/2,CAR_W,CAR_H)}
+  ctx.restore();
+  for(const f of S.fx){ctx.globalAlpha=1-f.t/.9;ctx.fillStyle=f.c;ctx.font="800 30px 'Saira Condensed',sans-serif";ctx.textAlign='center';ctx.fillText(f.txt,f.x,f.y-f.t*60);ctx.globalAlpha=1}
+}
+
+/* screens */
+function getBest(){try{return parseInt(localStorage.getItem(BEST_KEY))||0}catch(_){return 0}}
+function setBest(v){try{localStorage.setItem(BEST_KEY,v)}catch(_){}}
+function showBest(){const b=getBest();$('bestSide').textContent=b?b:'–'}
+function show(id){['startScr','pauseScr','endScr'].forEach(s=>$(s).hidden=s!==id)}
+function start(){reset();show(null);S.state='count';const c=$('count');c.hidden=false;let n=3;c.textContent=n;
+  const iv=setInterval(()=>{n--;if(n>0)c.textContent=n;else if(n===0)c.textContent='GO!';else{clearInterval(iv);c.hidden=true;S.state='run';last=performance.now()}},650)}
+function pause(){S.state='paused';show('pauseScr');$('resumeBtn').focus()}
+function resume(){show(null);S.state='run';last=performance.now()}
+function finish(){S.state='done';const b=getBest(),nb=S.score>b;if(nb)setBest(S.score);showBest();
+  $('endScore').textContent=S.score;$('endTitle').textContent=nb&&S.score>0?'New best!':'Your score';$('endBest').textContent=nb&&S.score>0?(b?`Previous best: ${b}`:'Your first best score.'):`Your best: ${b}`;
+  $('stCoins').textContent=`${S.coins}/${S.total}`;$('stHoles').textContent=S.holes;$('stTime').textContent=S.t.toFixed(1);show('endScr');$('againBtn').focus()}
+$('startBtn').addEventListener('click',start);$('againBtn').addEventListener('click',start);$('restartBtn').addEventListener('click',start);
+$('resumeBtn').addEventListener('click',resume);$('pauseBtn').addEventListener('click',()=>{if(S.state==='run')pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.state==='run')pause()});
+carImg.onload=draw;
+reset();showBest();raf=requestAnimationFrame(loop);
+window.electroDash={S:()=>S,start,finish,update};
+}
+</script>
+</body>
+</html>

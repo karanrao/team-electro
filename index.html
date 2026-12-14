@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Electro · STEM Racing Development Class 2026–27</title>
+<meta name="claude:search" content="Website for a student STEM Racing (F1 in Schools) team, with sections on the team, their miniature race car, sponsors and how to sponsor them. Includes a built-in chatbot that answers rule and competition questions, and a link to a top-down racing game. Dark racing look with ice-cyan accents.">
+<meta name="description" content="Team Electro: five students who design, test and race a CO₂-powered miniature F1 car in the STEM Racing Development Class 2026–27. Meet the team, our car Vision MkIII, our partners, play Electro Dash and ask our chatbot.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0B0D0E;--deep:#006E8F;--cyan:#6DD3F8;--ice:#A0FFFF;--pale:#E6F8FE;--steel:#4F5B62;--soft:#d6dde0;--line:#c9e6ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;font:17px/1.55 Figtree,system-ui,sans-serif;color:var(--black);background:#fff;overflow-x:clip}
+h1,h2,h3{font-family:'Saira Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0;line-height:1}
+h2{font-size:clamp(40px,5vw,56px)}h3{font-size:28px}
+p{margin:0}
+a{color:var(--deep)}a:hover{color:var(--black)}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.band{padding:96px 0}
+.dark{background:var(--black);color:#fff}.dark p{color:var(--soft)}
+.pale{background:var(--pale)}
+.ice{color:var(--ice)}.deep{color:var(--deep)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.g2,.g3,.g4,.g5,.g6{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.g6{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;font-size:16px}
+.btn.ice-bg{background:var(--ice);color:var(--black)}.btn.ice-bg:hover{background:#fff}
+.btn.ghost{border-color:var(--ice);color:var(--ice)}.btn.ghost:hover{background:rgba(160,255,255,.1)}
+.btn.black{background:var(--black);color:#fff}.btn.black:hover{background:var(--deep)}
+.btn.out{border-color:var(--deep);color:var(--deep)}
+.card{background:#fff;border-radius:16px;padding:28px}
+.small{font-size:15px}.muted{color:var(--steel)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ice);color:var(--black);padding:10px 16px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:960px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr;gap:28px}.band{padding:64px 0}.wrap{padding:0 20px}}
+@media(max-width:520px){.g5,.g6,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:var(--black);border-bottom:1px solid #1d2326}
+.nav{display:flex;align-items:center;gap:20px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:none}
+.brand img{width:44px;height:44px;border-radius:50%}
+.brand span{font:800 26px 'Saira Condensed',sans-serif;letter-spacing:.08em}
+nav{display:flex;gap:2px;flex:1;justify-content:flex-end;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:12px}
+nav a:hover{color:#fff}
+nav a.cta{background:var(--ice);color:var(--black);border-radius:8px;padding:12px 18px;margin-left:6px}
+@media(max-width:860px){.nav{flex-wrap:wrap;gap:6px}nav{justify-content:flex-start;flex:1 1 100%}}
+</style>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="img/logo.jpg" alt=""><span>ELECTRO</span></a>
+    <nav aria-label="Main">
+      <a href="#team">Team</a><a href="#car">The car</a><a href="#partners">Partners</a><a href="#community">Community</a><a href="game.html">Play</a><a href="#ask">Ask Electro</a><a class="cta" href="#sponsor">Sponsor us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<style>
+.hero{position:relative;overflow:hidden;background:var(--black);color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,#0B0D0E 0%,rgba(11,13,14,.85) 38%,rgba(11,13,14,0) 78%)}
+.hero .wrap{position:relative;padding-top:80px;padding-bottom:96px;display:flex;flex-direction:column;gap:20px}
+.hero .logo{width:170px;height:170px;border-radius:50%;box-shadow:0 0 40px rgba(109,211,248,.35)}
+.hero h1{font-size:clamp(72px,11vw,120px);font-weight:800;line-height:.9}
+.motto{font:600 clamp(28px,3.5vw,40px)/1.1 'Saira Condensed',sans-serif}
+.pills{display:flex;gap:10px;flex-wrap:wrap}.pills span{border:1px solid var(--steel);border-radius:99px;padding:6px 14px;font-size:14px}
+.pills span.now{border-color:var(--cyan)}
+@media(max-width:760px){.hero .shade{background:rgba(11,13,14,.78)}.hero .logo{width:120px;height:120px}}
+</style>
+<section class="hero" id="top">
+  <img src="img/hero.jpg" alt="">
+  <div class="shade"></div>
+  <div class="wrap">
+    <img class="logo" src="img/logo.jpg" alt="Team Electro logo: a lightning bolt through a circle with the word ELECTRO">
+    <p class="ice" style="font-weight:600">STEM Racing Development Class 2026–27</p>
+    <h1>Team<br><span class="ice">Electro</span></h1>
+    <p class="motto">"Innovation is acceleration."</p>
+    <p style="max-width:520px;color:var(--soft);font-size:19px">Five students who design, test and race a CO₂-powered miniature F1 car, and run the team like a real constructor.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px"><a class="btn ice-bg" href="game.html">Play Electro Dash</a><a class="btn ghost" href="#team">Meet the team</a></div>
+    <div class="pills" style="margin-top:14px"><span>✓ Selected to race this season</span><span>✓ Car CNC-machined</span><span class="now">First competition: 15 December 2026</span></div>
+  </div>
+</section>
+
+<section aria-label="Our sponsors" style="border-bottom:1px solid #e3eef2">
+  <div class="wrap" style="padding-top:22px;padding-bottom:22px;display:flex;align-items:center;gap:36px;flex-wrap:wrap">
+    <p class="small muted" style="font-weight:700;letter-spacing:.08em;font-size:13px">PROUDLY SUPPORTED BY</p>
+    <img src="img/hgs.png" alt="HGS" style="height:44px">
+    <img src="img/graduates.png" alt="Graduates Schoolwear" style="height:40px">
+    <img src="img/odoo.png" alt="Odoo" style="height:34px">
+    <a href="#sponsor" style="margin-left:auto;font-weight:700;font-size:15px;text-decoration:none;padding:12px 0">Your logo here? Sponsor us →</a>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap g2">
+    <div class="stack">
+      <h2>Who we are</h2>
+      <p>We are five students who are passionate about STEM and design technology. This season we entered STEM Racing, the global competition formerly known as F1 in Schools, in the Development Class.</p>
+      <p>We are a small business as much as a race team: we design the car, find sponsors, manage a budget and build our brand, then present it all to industry judges.</p>
+    </div>
+    <figure style="margin:0">
+      <img src="img/team.jpg" alt="The five members of Team Electro in their team hoodies" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px">
+      <figcaption class="muted" style="font-size:13px;margin-top:8px">AI-assisted image of our team in the new hoodies.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band pale" id="stem">
+  <div class="wrap stack" style="gap:32px">
+    <div class="stack" style="max-width:760px;gap:12px">
+      <h2>What is STEM Racing?</h2>
+      <p>Teams of three to six students act as a miniature Formula 1 constructor. Cars race down a 20-metre track, powered by a CO₂ cartridge, but the race is only part of the score.</p>
+      <a href="https://www.stemracing.com" style="align-self:flex-start;font-weight:700;text-decoration:none;padding:10px 0">Visit the official STEM Racing website →</a>
+    </div>
+    <div class="g3">
+      <div class="card stack" style="gap:10px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#006E8F" stroke-width="2" aria-hidden="true"><path d="M3 17h18M5 17l2-6h10l2 6M8 11l1.5-4h5L16 11"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg><h3 class="deep">Design and build</h3><p class="small">Design the car in CAD, test it in a virtual wind tunnel, then machine it from an official model block.</p></div>
+      <div class="card stack" style="gap:10px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#006E8F" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3 class="deep">Race</h3><p class="small">Every car gets the same push from its cartridge, so shape, weight and smooth-spinning wheels decide who wins.</p></div>
+      <div class="card stack" style="gap:10px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#006E8F" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 12h18"/></svg><h3 class="deep">Run it like a business</h3><p class="small">Design and enterprise portfolios, sponsorship, a pit display and a verbal presentation to industry judges.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="team">
+  <div class="wrap stack" style="gap:36px">
+    <div class="stack" style="gap:12px"><h2>Meet the team</h2><p style="max-width:680px">Everyone owns an area, every finished piece is reviewed by the whole team, and everyone knows enough of the project to cover for someone who's away.</p></div>
+    <div class="g5" id="members"></div>
+  </div>
+</section>
+
+<style>.ver{border-top:4px solid var(--cyan);padding-top:12px}.ver.final{border-color:var(--deep)}</style>
+<section class="band dark" id="car">
+  <div class="wrap stack" style="gap:40px">
+    <div class="g2" style="grid-template-columns:minmax(0,5fr) minmax(0,7fr)">
+      <div class="stack">
+        <h2>Meet <span class="ice">Vision MkIII</span></h2>
+        <p>Our race car is black, metallic blue and gold, built from everything we learnt across six versions. We designed it in Autodesk Fusion, tested it in a virtual wind tunnel, checked its strength with FEA and CNC-machined it from the official model block.</p>
+        <div style="border:1px solid var(--cyan);border-radius:14px;padding:18px 20px"><p style="font-weight:700;color:#fff">Want the numbers?</p><p class="small">Come and see us at our pit display, where we'll talk you through how we made it fast.</p></div>
+      </div>
+      <img src="img/car.webp" alt="Vision MkIII in Electro livery" style="width:100%;height:auto">
+    </div>
+    <div class="stack" style="gap:14px">
+      <h3>Six versions to get here</h3>
+      <div class="g6" id="versions"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pale" id="brand">
+  <div class="wrap g3" style="align-items:start;gap:28px">
+    <div class="stack"><h2>Our brand</h2><img src="img/logo.jpg" alt="Team Electro logo" style="width:220px;height:220px;border-radius:50%"></div>
+    <div class="stack">
+      <div><p class="deep" style="font-weight:700">The lightning bolt</p><p class="small">Speed: a flash of lightning is over in an instant.</p></div>
+      <div><p class="deep" style="font-weight:700">The name Electro</p><p class="small">Electricity and speed, energy that moves fast, and a name that stands apart from the usual atom-themed team names.</p></div>
+      <div><p class="deep" style="font-weight:700">Ice colour</p><p class="small">Stands out against the black, blue and gold of our car.</p></div>
+      <div style="display:flex;gap:8px" aria-label="Team colours"><span title="Electro Black #0B0D0E" style="width:44px;height:44px;border-radius:10px;background:#0B0D0E"></span><span title="Deep Cyan #006E8F" style="width:44px;height:44px;border-radius:10px;background:#006E8F"></span><span title="Electric Cyan #6DD3F8" style="width:44px;height:44px;border-radius:10px;background:#6DD3F8"></span><span title="Ice #A0FFFF" style="width:44px;height:44px;border-radius:10px;background:#A0FFFF"></span><span title="White" style="width:44px;height:44px;border-radius:10px;background:#fff;border:1px solid var(--line)"></span></div>
+    </div>
+    <figure style="margin:0" class="stack"><img src="img/hoodie.jpg" alt="Black Team Electro hoodie with the Electro and HGS logos" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px"><figcaption class="small muted">Our team hoodies, made by Graduates Schoolwear in sustainable cotton.</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:4px solid var(--cyan)}
+.tl div{padding:18px 14px 0 0;position:relative}.tl div::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--deep)}
+.tl div.next::before{background:#fff;border:4px solid var(--deep);box-sizing:border-box}
+@media(max-width:760px){.tl{grid-template-columns:1fr;border-top:0;border-left:4px solid var(--cyan);padding-left:20px;gap:18px}.tl div{padding:0}.tl div::before{left:-32px;top:2px}}
+</style>
+<section class="band" id="season">
+  <div class="wrap stack" style="gap:40px">
+    <h2>Our season</h2>
+    <div class="tl">
+      <div><p style="font-weight:700;margin-top:8px">Team formed</p><p class="small muted">Five of us registered the team.</p></div>
+      <div><p style="font-weight:700;margin-top:8px">Research</p><p class="small muted">How air moves around a car.</p></div>
+      <div><p style="font-weight:700;margin-top:8px">Final car chosen</p><p class="small muted">Vision MkIII, after six versions.</p></div>
+      <div><p style="font-weight:700;margin-top:8px">Selected</p><p class="small muted">Chosen to race this season.</p></div>
+      <div><p style="font-weight:700;margin-top:8px">Car CNC-machined</p><p class="small muted">Passes every rule check.</p></div>
+      <div class="next"><p class="deep" style="font-weight:700;margin-top:8px">First competition</p><p class="small muted">15 December 2026.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sp{background:#fff;color:var(--black);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--c)}
+.sp .lg{height:80px;display:flex;align-items:center}.sp .tier{font-size:13px;font-weight:700}
+.sp p{color:var(--black)}
+.yours{border:2px dashed var(--cyan);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;justify-content:center;text-decoration:none;color:#fff}
+.yours:hover{background:rgba(109,211,248,.08);color:#fff}
+</style>
+<section class="band dark" id="partners">
+  <div class="wrap stack" style="gap:36px">
+    <div class="stack" style="max-width:720px;gap:12px"><h2>Our <span class="ice">partners</span></h2><p>Thank you to the businesses who back us. Their support pays for our materials, transport and kit, and their logos travel with us on the car, our uniforms and our pit display.</p></div>
+    <div class="g4" style="gap:18px">
+      <div class="sp" style="--c:#d8b13a"><div class="lg"><img src="img/hgs.png" alt="HGS logo" style="max-height:70px"></div><p class="tier" style="color:#7a5c00">GOLD PARTNER</p><p class="small">A global technology company improving customer experience with AI. HGS funds our supplies, transport and merchandise, and their logo is on our car.</p></div>
+      <div class="sp" style="--c:#a9b4b8"><div class="lg"><img src="img/graduates.png" alt="Graduates Schoolwear logo" style="max-height:56px"></div><p class="tier" style="color:#4F5B62">SILVER PARTNER</p><p class="small">An Orpington uniform shop serving over 46 schools. They made our custom team uniforms, and their logo is on our rear wing.</p></div>
+      <div class="sp" style="--c:#6DD3F8"><div class="lg"><img src="img/odoo.png" alt="Odoo logo" style="max-height:46px"></div><p class="tier" style="color:#006E8F">SUPPORTER</p><p class="small">Our first sponsor. Odoo gave us our first website and a CRM to manage our sponsor contacts.</p></div>
+      <a class="yours" href="#sponsor"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#A0FFFF" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span style="font:800 30px/1 'Saira Condensed',sans-serif">YOUR LOGO HERE</span><span class="small" style="color:var(--soft)">Join our partners and race with us next round.</span><span class="ice" style="font-weight:700">Find out how →</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.ben{background:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.tierbox{background:#fff;border:2px solid var(--c);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.tierbox b{font:800 34px/1 'Saira Condensed',sans-serif}
+</style>
+<section class="band pale" id="sponsor">
+  <div class="wrap stack" style="gap:40px">
+    <div class="g2" style="grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
+      <div class="stack" style="gap:18px">
+        <h2 style="font-size:clamp(44px,6vw,64px)">Race with us. <span class="deep">Sponsor Team Electro.</span></h2>
+        <p style="font-size:19px">We're five young engineers, and every pound or product goes straight into the car, our kit and getting us to competitions. In return, your brand goes where we go.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px"><a class="btn black" href="mailto:abhir.rao@saintolaves.net?subject=Sponsoring%20Team%20Electro">Become a sponsor</a><a class="btn out" href="#contact">Ask us a question</a></div>
+      </div>
+      <div class="g2" style="gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="ben"><p style="font-weight:700">On our car</p><p class="small muted">Decals on Vision MkIII, in front of judges and spectators.</p></div>
+        <div class="ben"><p style="font-weight:700">On our uniforms</p><p class="small muted">Your logo on the team hoodies we wear at every event.</p></div>
+        <div class="ben"><p style="font-weight:700">On our pit display</p><p class="small muted">A sponsor panel on the stand judges and visitors see.</p></div>
+        <div class="ben"><p style="font-weight:700">On this website</p><p class="small muted">Your logo and a thank-you on our partners section.</p></div>
+      </div>
+    </div>
+    <div class="stack">
+      <h3>Choose your tier</h3>
+      <div class="g4" style="gap:14px">
+        <div class="tierbox" style="--c:#d8b13a"><p class="small" style="font-weight:700;color:#7a5c00">GOLD</p><b>£350+</b><p class="small muted">Bronze benefits, plus prominent car decals.</p></div>
+        <div class="tierbox" style="--c:#a9b4b8"><p class="small" style="font-weight:700;color:#4F5B62">SILVER</p><b>£150–£349</b><p class="small muted">Bronze benefits, plus minor car decals.</p></div>
+        <div class="tierbox" style="--c:#b07a4a"><p class="small" style="font-weight:700;color:#7d4f26">BRONZE</p><b>£50–£149</b><p class="small muted">Supporter benefits, plus your logo on our team uniforms.</p></div>
+        <div class="tierbox" style="--c:#6DD3F8"><p class="small" style="font-weight:700;color:#006E8F">SUPPORTER</p><b>Under £50</b><p class="small muted">A mention in our portfolios and pit display.</p></div>
+      </div>
+      <p class="small muted">Help in kind counts too: products, services or expertise are valued at what they'd cost us, like our uniforms and website.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="community">
+  <div class="wrap stack" style="gap:32px">
+    <h2>Community and sustainability</h2>
+    <div class="g3">
+      <div class="card stack" style="gap:10px;background:var(--pale)"><h3 class="deep" style="font-size:30px">Ask us anything</h3><p class="small">Starting STEM Racing, or stuck on CAD? Ask us about CFD set-up, Fusion or finding sponsors, through our chat or by email.</p></div>
+      <div class="card stack" style="gap:10px;background:var(--pale)"><h3 class="deep" style="font-size:30px">Passing it on</h3><p class="small">A handover pack for next year's teams, and help for younger students getting started with Fusion and CFD.</p></div>
+      <div class="card stack" style="gap:10px;background:var(--pale)"><h3 class="deep" style="font-size:30px">Lighter footprint</h3><p class="small">Virtual testing instead of physical prototypes, so the car was machined once. Less plastic, a shared coach, a local uniform shop, sustainable cotton and a reusable pit display.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.road{background:#14191b;border:1px solid #2a3236;border-radius:20px;height:360px;position:relative;overflow:hidden}
+.road .tar{position:absolute;top:0;bottom:0;left:50%;width:260px;margin-left:-130px;background:#a3acb0;border-left:6px solid var(--cyan);border-right:6px solid var(--cyan)}
+.road .c{position:absolute;width:30px;height:30px;border-radius:50%;background:#e8b923;border:3px solid #fff2b0}
+.road .h{position:absolute;width:46px;height:30px;border-radius:50%;background:#121517;border:3px solid #3a4246}
+</style>
+<section class="band dark" id="play">
+  <div class="wrap g2">
+    <div class="stack" style="gap:18px">
+      <h2 style="font-size:clamp(48px,6vw,64px)">Electro <span class="ice">Dash</span></h2>
+      <p>Drive Vision MkIII down the track. Steer over gold coins, dodge the potholes, and see how many points you have when you cross the finish line. Same course every time, so you can challenge your friends.</p>
+      <a class="btn ice-bg" style="align-self:flex-start" href="game.html">Play now</a>
+    </div>
+    <a href="game.html" class="road" aria-label="Play Electro Dash">
+      <div class="tar"></div>
+      <span class="c" style="top:60px;left:calc(50% - 60px)"></span><span class="h" style="top:120px;left:calc(50% + 30px)"></span><span class="c" style="top:190px;left:calc(50% - 10px)"></span>
+      <img src="img/car-top.png" alt="" style="position:absolute;bottom:20px;left:50%;margin-left:-25px;width:50px;height:140px">
+    </a>
+  </div>
+</section>
+
+<section class="band" id="ask">
+  <div class="wrap g2">
+    <div class="stack">
+      <h2>Ask <span class="deep">Electro</span></h2>
+      <p>Got a question about STEM Racing rules, how the competition works, or Team Electro? Our chat answers from a knowledge base the team has checked, right here on the page.</p>
+      <p class="small muted">Try: "What's the minimum weight?", "What is the Development Class?", "Who sponsors you?"</p>
+      <button class="btn black" style="align-self:flex-start" type="button" data-open-chat>Open the chat</button>
+    </div>
+    <button type="button" data-open-chat style="display:flex;flex-direction:column;gap:10px;text-align:left;border:0;cursor:pointer;background:var(--pale);border-radius:20px;padding:24px;font:inherit;color:inherit">
+      <span style="align-self:flex-end;background:var(--deep);color:#fff;padding:10px 14px;border-radius:14px 14px 4px 14px;font-size:15px">Can my car weigh 59.9 g?</span>
+      <span style="align-self:flex-start;background:#fff;padding:12px 14px;border-radius:14px 14px 14px 4px;font-size:15px;max-width:85%">No. Rule D3.6 sets a minimum of 60.0 g, with no CO₂ cartridge fitted. An underweight car has ballast added and loses 10 points per gram.</span>
+      <span class="deep" style="font-weight:700;font-size:15px">Open the chat →</span>
+    </button>
+  </div>
+</section>
+
+<section class="band pale" id="contact">
+  <div class="wrap g2" style="align-items:start">
+    <div class="stack"><h2>Get in touch</h2><p>Interested in sponsoring us, helping in kind or asking a question? Send us an email and we'll get back to you.</p></div>
+    <div class="card stack">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#006E8F" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <p style="font-weight:700;font-size:20px">Email the team</p>
+      <p class="small muted">Tell us who you are and whether you're interested in sponsoring, helping in kind or asking a question.</p>
+      <a class="btn black" style="align-self:flex-start" href="mailto:abhir.rao@saintolaves.net?subject=Team%20Electro%20enquiry">Email Team Electro</a>
+      <p class="small">Or write to us at <b>abhir.rao@saintolaves.net</b> <button type="button" id="copyMail" style="font:600 14px Figtree,sans-serif;color:var(--deep);background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;margin-left:4px">Copy</button></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark">
+  <div class="wrap" style="padding-top:40px;padding-bottom:40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px">
+    <p>Team Electro · STEM Racing Development Class 2026–27 · <a class="ice" href="https://www.stemracing.com">stemracing.com</a></p>
+    <p>Supported by HGS, Graduates Schoolwear and Odoo · © 2026 Team Electro</p>
+  </div>
+</footer>
+
+<style>
+#chatBtn{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--black);color:#fff;border:2px solid var(--cyan);border-radius:99px;padding:8px 18px 8px 8px;font:700 16px Figtree,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#chatBtn img{width:36px;height:36px;border-radius:50%}
+#chat{position:fixed;right:20px;bottom:20px;z-index:31;width:400px;max-width:calc(100vw - 24px);height:min(640px,calc(100vh - 40px));background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:0 18px 48px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
+#chat.open{display:flex}
+.chead{background:var(--black);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.chead img{width:38px;height:38px;border-radius:50%}
+.chead b{font:800 22px/1 'Saira Condensed',sans-serif;letter-spacing:.04em;display:block}
+.chead small{color:var(--ice);font-size:13px}
+.chead button{margin-left:auto;width:44px;height:44px;border:0;border-radius:10px;background:#1d2326;color:#fff;font-size:22px;cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f6fcfe}
+.m{max-width:88%;padding:11px 14px;font-size:15px;line-height:1.45;white-space:pre-line}
+.m.bot{align-self:flex-start;background:#fff;border:1px solid #d7eef5;border-radius:14px 14px 14px 4px}
+.m.me{align-self:flex-end;background:var(--deep);color:#fff;border-radius:14px 14px 4px 14px}
+.m .rule{display:block;margin-top:8px;background:var(--pale);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--deep);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 14px Figtree,sans-serif;color:var(--deep);background:#fff;border:1.5px solid var(--deep);border-radius:99px;padding:9px 13px;cursor:pointer}
+.chips button:hover{background:var(--pale)}
+#ask-form{display:flex;gap:8px;padding:12px;border-top:1px solid #d7eef5}
+#q{flex:1;font:16px Figtree,sans-serif;padding:12px;border:1px solid #b8d9e3;border-radius:10px}
+#ask-form button{width:48px;border:0;border-radius:10px;background:var(--black);color:var(--ice);font-size:20px;cursor:pointer}
+.cfoot{font-size:12px;color:var(--steel);text-align:center;padding:0 12px 10px}
+@media(max-width:520px){#chat{right:12px;bottom:12px;height:calc(100vh - 24px)}}
+</style>
+<button id="chatBtn" type="button" data-open-chat aria-haspopup="dialog"><img src="img/logo.jpg" alt="">Ask Electro</button>
+<div id="chat" role="dialog" aria-label="Ask Electro chat">
+  <div class="chead"><img src="img/logo.jpg" alt=""><div><b>ASK ELECTRO</b><small>Rules, STEM Racing and our team</small></div><button type="button" id="chatClose" aria-label="Close chat">×</button></div>
+  <div id="log" aria-live="polite"></div>
+  <form id="ask-form" autocomplete="off"><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden">Your question</label><input id="q" placeholder="Ask a question…" maxlength="300"><button type="submit" aria-label="Send">→</button></form>
+  <p class="cfoot">Answers come from a knowledge base the team has checked. For anything else, email us.</p>
+</div>
+
+<script>
+{
+/* ---------- Team and car data ---------- */
+const MEMBERS=[["Abhir","abhir","Team Leader & Head Designer","Checks all our work and designs the car in Fusion."],["Anay","anay","Design Portfolio & Car Showcase Manager","Leads the Design portfolio and our pit display."],["Smayan","smayan","Enterprise Manager & PR Manager","Leads the Enterprise portfolio and our public image."],["Suhas","suhas","Head of Branding & Graphic Designer","Creates our branding, logo and website design."],["Urvish","urvish","R&D Manager & Sponsorship Manager","Researches new ideas and runs our sponsorship deals."]];
+const VERSIONS=[["01","Genesis","Our first working car."],["02","Blade","Our boldest idea."],["03","Proton","A new base to build on."],["04","Vision","Our first race-ready design."],["05","Vision MkII","Longer and smoother."],["06","Vision MkIII","Our race car."]];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('members').innerHTML=MEMBERS.map(([n,f,r,d])=>`<div class="stack" style="gap:10px"><img src="img/${f}.jpg" alt="${esc(n)}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px"><h3>${esc(n)}</h3><p class="small deep" style="font-weight:700;line-height:1.3">${esc(r)}</p><p class="small muted">${esc(d)}</p></div>`).join('');
+document.getElementById('versions').innerHTML=VERSIONS.map(([i,n,d],k)=>`<div class="ver${k==5?' final':''}"><p style="font-size:13px;color:#9aa6ab">${i}</p><p style="font-weight:700;color:${k==5?'#A0FFFF':'#fff'}">${esc(n)}</p><p class="small">${esc(d)}</p></div>`).join('');
+document.getElementById('copyMail').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('abhir.rao@saintolaves.net');e.target.textContent='Copied'}catch(_){e.target.textContent='Select and copy'}});
+
+/* ---------- Ask Electro knowledge base ----------
+   To add an answer: copy one line, give it a new id, a short title (shown as a button),
+   the ways people might ask it (separated by |) and the answer. "r" lists related ids. */
+const KB=[
+// STEM Racing
+{id:"what",t:"What is STEM Racing?",q:"what is stem racing|what is this competition|tell me about stem racing|explain the competition|what do you do",a:"STEM Racing is a global competition where teams of 3 to 6 students design, make and race miniature F1 cars powered by a CO₂ cartridge. Teams are also judged on their portfolios, pit display, verbal presentation and how they run their team like a business.",r:["f1s","classes","judging"]},
+{id:"f1s",t:"Is it F1 in Schools?",q:"f1 in schools|is it the same as f1 in schools|old name|renamed|new name",a:"Yes. STEM Racing is the new name for F1 in Schools. The 2025 World Finals were the first held under the STEM Racing name.",r:["what","history"]},
+{id:"history",t:"History of STEM Racing",q:"history|who started it|founder|when did it start|how old|who founded",a:"The competition was founded by Andrew Denford as F1 in Schools. It has run World Finals for over twenty years, and was renamed STEM Racing in 2025.",r:["f1s","worlds"]},
+{id:"classes",t:"What classes are there?",q:"classes|categories|levels|entry class|professional class|pro class|which class",a:"For secondary students there are three classes:\n• Entry Class: ages 11 to 14, up to the Regional Finals\n• Development Class: ages 11 to 19, up to the National Finals\n• Professional Class: ages 11 to 19, can reach the World Finals\nThere are also Primary and Discovery programmes for younger children.",r:["dev","stages"]},
+{id:"dev",t:"Development Class",q:"development class|what is the development class|dev class|what class are you in",a:"The Development Class is the middle level of STEM Racing, for ages 11 to 19. Teams build to the Development Class Technical Regulations and can progress to the National Finals. Team Electro races in the Development Class in 2026–27.",r:["classes","weight","stages"]},
+{id:"stages",t:"How do you progress?",q:"stages|rounds|regional finals|national finals|how do you qualify|progress|qualify",a:"Teams progress from Regional Finals to National Finals. In the Professional Class, top national teams can go on to the World Finals.",r:["worlds","classes"]},
+{id:"worlds",t:"World Finals",q:"world finals|world championship|world champions|who won|singapore|lynx|winner",a:"The Aramco STEM Racing World Finals 2026 were held in Singapore in October 2026, alongside the Formula 1 Singapore Grand Prix, with 91 teams from over 35 countries. LYNX RACING from Saudi Arabia became World Champions.",r:["stages","history"]},
+{id:"judging",t:"How are teams judged?",q:"judging|how are teams scored|marks|points|what do judges look at|scoring|assessment",a:"Teams are judged on several things, not just speed: race times, how well the car is engineered and whether it meets the rules (scrutineering), the Design & Engineering and Enterprise portfolios, the pit display and a verbal presentation to judges.",r:["scrut","portfolio"]},
+{id:"portfolio",t:"What are the portfolios?",q:"portfolio|portfolios|design portfolio|enterprise portfolio",a:"Each team writes two portfolios. The Design & Engineering portfolio shows research, concepts, testing and manufacturing. The Enterprise portfolio covers the team, project management, budget, branding, marketing and sponsorship.",r:["judging","pit"]},
+{id:"pit",t:"What is a pit display?",q:"pit display|pit|stand|booth",a:"A pit display is the team's stand at the competition. It shows the team, the car and its sponsors, and judges visit it. Come and see ours!",r:["portfolio","sponsors"]},
+{id:"scrut",t:"What is scrutineering?",q:"scrutineering|scrutineer|inspection|check the car|rule check",a:"Scrutineering is when officials measure and weigh each car against the Technical Regulations. Breaking a rule costs penalty points, and breaking a performance rule makes the car ineligible for the Fastest Car and Best Engineered Car awards (rule D2.4.2).",r:["absolute","weight","performance"]},
+{id:"teamsize",t:"How big is a team?",q:"how many people|team size|how many members|how many students",a:"A STEM Racing team has 3 to 6 students. Team Electro has five.",r:["members"]},
+{id:"power",t:"How are the cars powered?",q:"powered|power|co2|cartridge|engine|motor|gas|how does it move",a:"Each car is pushed by a small CO₂ gas cartridge. When it's pierced at the start, the escaping gas drives the car down the track. Every car gets the same push, so shape, weight and friction decide who wins.",r:["track","speed"]},
+{id:"track",t:"How long is the track?",q:"track|how long is the track|track length|tether line|tether",a:"Cars race down a 20-metre track. Each car runs along a tether line threaded through two guides on the car, which keeps it straight.",r:["tether","speed"]},
+{id:"speed",t:"How fast do the cars go?",q:"how fast|speed|top speed|race time|record|fastest",a:"The fastest cars cover the 20-metre track in around a second, at speeds of over 100 km/h. The world record of 0.916 seconds was set in 2016 by the Australian team Infinitude.",r:["power","track"]},
+{id:"software",t:"What software do teams use?",q:"software|cad|fusion|cfd software|what tools|programs",a:"Teams design their cars in CAD software such as Autodesk Fusion, test the airflow in CFD (a virtual wind tunnel), check strength with FEA, and machine the body on a CNC router. We used Autodesk Fusion and Autodesk CFD.",r:["cfd","cnc"]},
+{id:"cfd",t:"What is CFD?",q:"cfd|wind tunnel|computational fluid dynamics|airflow simulation|drag test",a:"CFD (computational fluid dynamics) simulates air flowing over the car in a virtual wind tunnel, so teams can measure drag and compare designs without building them. A good first step is to test a simple shape like a cube, so you know your set-up gives sensible numbers.",r:["software","drag"]},
+{id:"drag",t:"What is drag?",q:"drag|air resistance|what slows the car|aerodynamics|lift|downforce",a:"Drag is the force of the air pushing back on the car. Because STEM Racing cars only go in a straight line, teams aim for the lowest drag with zero lift: lift would pull the car off the track, and downforce would add rolling friction.",r:["cfd","weight"]},
+// Regulations
+{id:"weight",t:"Minimum weight",q:"weight|minimum weight|how heavy|mass|grams|lightest|weigh",a:"Rule D3.6: the car must weigh at least 60.0 g, measured without the CO₂ cartridge. An underweight car has 0.2 g of ballast added for every 0.1 g it is short, and loses 10 points per gram. It's a performance rule.",rule:"D3.6 · 10 points per gram",r:["absolute","length","performance"]},
+{id:"length",t:"Car length",q:"length|how long|long can the car be|maximum length|minimum length",a:"Rule D3.4: the car's total length must be between 170 mm and 210 mm. The penalty is 5 points per mm outside the range. Paint and decals count (D2.7.2).",rule:"D3.4 · 5 points per mm",r:["width","weight"]},
+{id:"width",t:"Car width",q:"width|how wide|maximum width",a:"Rule D3.5: the car's total width must be 90 mm or less. The penalty is 5 points per mm over.",rule:"D3.5 · 5 points per mm",r:["length","wings"]},
+{id:"absolute",t:"Are the limits exact?",q:"absolute|rounding|tolerance|exact|59.9|limits",a:"Yes. All limits are absolute (D2.7.1), so 59.9 g fails a 60.0 g minimum. Dimensions include paint and decals (D2.7.2).",rule:"D2.7.1 and D2.7.2",r:["weight","length"]},
+{id:"performance",t:"Performance rules",q:"performance rule|star rule|fastest car award|best engineered|eligible|ineligible",a:"Some rules are performance rules. Breaking any one of them makes the car ineligible for the Fastest Car and Best Engineered Car awards (D2.4.2). They include the minimum weight, the no-go-zone, wheel visibility, wing positions and the cartridge chamber.",rule:"D2.4.2",r:["weight","nogo","wheels"]},
+{id:"nogo",t:"The no-go-zone",q:"no go zone|no-go-zone|nogo|no go|body shape|back of the car|rear block",a:"Rule D4.2: the no-go-zone must be fully preserved, apart from the two axle holes. It's 140 mm long, with a 50 mm wide by 15 mm tall base. The rear 60 mm is a full block around the 18 mm cartridge chamber, so the back of the car can't taper there. The halo platform can be offset 0, 10, 20 or 30 mm. Penalty: 25 points.",rule:"D4.2 · performance rule · 25 points",r:["halo","cartridge"]},
+{id:"halo",t:"The halo",q:"halo|driver protection|halo test|halo height|notch",a:"Rule D4.3: the standard halo must be fitted unmodified and be visible in the front, side and top views. Its notch centre must be 34.0 ± 1.0 mm above the track, and it must hold a 2 kg load test. Vision MkIII's halo passed the 2 kg test.",rule:"D4.3 · 5 points each",r:["helmet","nogo"]},
+{id:"helmet",t:"The helmet",q:"helmet|driver|driver helmet",a:"Rule D4.4: the standard helmet must be included and not modified. Penalty: 5 points.",rule:"D4.4",r:["halo"]},
+{id:"decal",t:"STEM Racing logo decal",q:"decal|logo decal|stem racing logo|sticker|stickers",a:"Rule D4.5: a 30 × 15 mm STEM Racing logo decal must go on both sides of the car, between the wheels. Penalty: 5 points.",rule:"D4.5",r:["length","sponsors"]},
+{id:"cartridge",t:"Cartridge height",q:"cartridge height|canister|cartridge chamber|co2 chamber|how high is the cartridge",a:"Rule D5.1: the centre of the cartridge at the rear must be 30 to 40 mm above the track (5 points per mm). Rule D5.2: the chamber must be unobstructed from the rear, with no screw eyes or axles through it. Vision MkIII's cartridge sits at 33 mm.",rule:"D5.1 and D5.2",r:["nogo","power"]},
+{id:"wheels",t:"Wheels and axles",q:"wheels|wheel|axles|axle|bushes|bearings|tyres",a:"Rule D6.1: four standard wheels (3D printing is allowed if the shape is unchanged), standard axles cut to length only, and four bushes. D6.2: wheels must be visible in the top, side and bottom views, with a 3 mm clear zone in front of and behind each wheel. D6.3: in front view the front wheels may be hidden only up to 20 mm high. All four must touch the track and spin freely (D6.4, D6.5).",rule:"D6.1 to D6.5",r:["wings","performance"]},
+{id:"wings",t:"Wing sizes",q:"wing size|wings|wing span|chord|thickness|front wing|rear wing|how big can the wings be",a:"Rules D7.6 and D8.6, for both front and rear wings: span at least 60 mm, chord 15 to 30 mm, thickness 5 to 15 mm. Each wing needs a leading and a trailing edge with air flowing around all of it (D7.1, D8.1), must be rigid, and can be model block, 3D printed or laser cut. Vision MkIII's wings span 60 to 65 mm.",rule:"D7.6 and D8.6 · 5 points each",r:["wingpos","drawings"]},
+{id:"wingpos",t:"Where can the wings go?",q:"wing position|where can the wings go|front wing position|rear wing height|wing placement",a:"The front wing and its supports must be wholly in front of the front wheel centre line (D7.4) and unobstructed in front view (D7.5). The rear wing must be wholly behind the rear wheel centre line (D8.4), with its bottom surface more than 35 mm above the track (D8.5). These are performance rules.",rule:"D7.4, D7.5, D8.4, D8.5",r:["wings","performance"]},
+{id:"drawings",t:"Engineering drawings",q:"engineering drawing|drawings|orthographic|label",a:"The span, chord and thickness of both wings must be labelled on the engineering drawings (D7.2 and D8.2). Penalty: 5 points each.",rule:"D7.2 and D8.2",r:["wings"]},
+{id:"tether",t:"Tether guides",q:"tether guide|tether guides|eyelets|screw eyes|guides|line guide",a:"Rule D9.1: exactly two tether guides, within 15 mm in front of the front axle and behind the rear axle. D9.2: each opening must be 3.5 to 6 mm. D9.3: they must be closed and survive a 200 g pull test. Vision MkIII's guides passed the pull test.",rule:"D9.1 to D9.3",r:["track","wheels"]},
+{id:"cnc",t:"How is the car made?",q:"cnc|manufacture|manufacturing|how is it made|machined|model block|cam|build the car",a:"The body must be designed in CAD and CNC-machined from the official STEM Racing model block (D3.1.2), with CAM simulation evidence in the portfolio (D3.1.1). Hand finishing may only remove machining marks (D1.13). Cars A and B must be identical (D3.1.4).",rule:"D3.1 and D1.13",r:["software","spares"]},
+{id:"spares",t:"Spare parts",q:"spares|spare parts|spare wings|replacement",a:"Rule D3.8 allows spares: 2 nose and front-wing assemblies, 2 rear wings, 4 front wheels, 4 rear wheels and 2 of each wheel support.",rule:"D3.8",r:["cnc"]},
+{id:"penalties",t:"Biggest penalties",q:"penalties|penalty|what happens if you break a rule|points lost",a:"The biggest penalties are 25 points for breaking the no-go-zone, the wheel rules or the wing rules, and 10 points per gram for an underweight car. Most other rules cost 5 points. Performance-rule breaks also rule a car out of the Fastest Car and Best Engineered Car awards.",r:["performance","weight","nogo"]},
+// Team
+{id:"team",t:"Who are Team Electro?",q:"who are you|team electro|about the team|who is electro|tell me about electro|your team",a:"Team Electro is five students racing in the STEM Racing Development Class in 2026–27: Abhir, Anay, Smayan, Suhas and Urvish. Our motto is \"Innovation is acceleration.\"",r:["members","car","sponsors"]},
+{id:"members",t:"Who does what?",q:"members|roles|who does what|team members|jobs|positions",a:"• Abhir: Team Leader & Head Designer\n• Anay: Design Portfolio & Car Showcase Manager\n• Smayan: Enterprise Manager & PR Manager\n• Suhas: Head of Branding & Graphic Designer\n• Urvish: R&D Manager & Sponsorship Manager",r:["team","work"]},
+{id:"abhir",t:"Abhir",q:"abhir|team leader|head designer|who designed the car",a:"Abhir is our Team Leader and Head Designer. He checks all our work and designs the car in Autodesk Fusion.",r:["members"]},
+{id:"anay",t:"Anay",q:"anay|design portfolio manager|car showcase",a:"Anay is our Design Portfolio and Car Showcase Manager. He leads the Design portfolio and our pit display.",r:["members"]},
+{id:"smayan",t:"Smayan",q:"smayan|enterprise manager|pr manager|public relations",a:"Smayan is our Enterprise Manager and PR Manager. He leads the Enterprise portfolio and our public image.",r:["members"]},
+{id:"suhas",t:"Suhas",q:"suhas|branding|graphic designer|who made the logo|who designed the website",a:"Suhas is our Head of Branding and Graphic Designer. He creates our branding, logo and website design.",r:["members","brand"]},
+{id:"urvish",t:"Urvish",q:"urvish|r&d|research manager|sponsorship manager",a:"Urvish is our R&D Manager and Sponsorship Manager. He researches new ideas and runs our sponsorship deals.",r:["members","sponsor"]},
+{id:"work",t:"How do you work together?",q:"how do you work|teamwork|meetings|how do you decide|disagree",a:"We decide each task together at a meeting, give it to the right person, build it with input from everyone, then review it as a team before it's finished. Everyone knows enough of the project to cover for someone who's away.",r:["members"]},
+{id:"brand",t:"Why the name Electro?",q:"name|why electro|why the name|logo|lightning|bolt|motto|colours|colors|brand",a:"Electro stands for electricity and speed: energy that moves fast. The lightning bolt shows speed, as a flash of lightning is over in an instant, and our ice colour stands out against the black, blue and gold of our car. Our motto is \"Innovation is acceleration.\"",r:["team","car"]},
+{id:"season",t:"Your season so far",q:"season|timeline|progress|what have you done|journey|competition date|when is the competition|next race",a:"We formed the team, researched how air moves around a car, designed six versions and chose Vision MkIII, were selected to race this season, and CNC-machined the car. Our first competition is on 15 December 2026.",r:["car","versions"]},
+// Car (pit display level)
+{id:"car",t:"Your car",q:"your car|vision mkiii|vision mk3|tell me about the car|race car|which car",a:"Our race car is Vision MkIII, finished in black, metallic blue and gold. It's 208 mm long and 82 mm wide, weighs 60.5 g and measured 0.29 N of drag in CFD. It passes every rule check.",r:["versions","livery","secret"]},
+{id:"carnums",t:"Car measurements",q:"car dimensions|car numbers|specs|specifications|how heavy is your car|how long is your car|drag of your car",a:"Vision MkIII: length 208 mm, width 82 mm, weight 60.5 g, drag 0.29 N in CFD, cartridge height 33 mm, wing span 60 to 65 mm. It passed the 2 kg halo test and the 200 g tether guide pull test.",r:["car","secret"]},
+{id:"versions",t:"Design versions",q:"versions|prototypes|genesis|blade|proton|vision|iterations|designs",a:"We designed six versions: Genesis (our first working car), Blade (our boldest idea), Proton (a new base), Vision (our first race-ready design), Vision MkII (longer and smoother) and Vision MkIII, our race car.",r:["car","secret"]},
+{id:"livery",t:"Car livery",q:"livery|paint|colour of the car|color of the car|stripe|decals on your car",a:"Vision MkIII is black with a metallic blue stripe and gold highlights. The Electro logo is on the nose and HGS has pride of place on the engine cover.",r:["car","sponsors"]},
+{id:"secret",t:"How did you make it fast?",q:"how did you make it fast|design secrets|cfd results|how did you reduce drag|technical details|what did you change",a:"That's the fun part, and we'd love to tell you in person! Come and see us at our pit display, where we'll walk you through how we made Vision MkIII fast.",r:["car","pit"]},
+// Sponsors
+{id:"sponsors",t:"Who sponsors you?",q:"sponsors|who sponsors you|partners|supporters|hgs|graduates|odoo",a:"HGS is our Gold partner, Graduates Schoolwear is our Silver partner and made our uniforms, and Odoo was our first sponsor, giving us our first website and a CRM.",r:["sponsor","tiers"]},
+{id:"sponsor",t:"How can I sponsor you?",q:"how can i sponsor|sponsor you|become a sponsor|support you|donate|help you|partner with you|sponsor us",a:"Thank you! Email us at abhir.rao@saintolaves.net or use the Become a sponsor button. You can choose a tier, or help in kind with products, services or expertise.",r:["tiers","benefits"]},
+{id:"tiers",t:"Sponsorship tiers",q:"tiers|tier|packages|how much|price|cost|gold|silver|bronze|supporter",a:"• Gold, £350+: Bronze benefits plus prominent car decals\n• Silver, £150–£349: Bronze benefits plus minor car decals\n• Bronze, £50–£149: Supporter benefits plus your logo on our uniforms\n• Supporter, under £50: a mention in our portfolios and pit display",r:["sponsor","benefits"]},
+{id:"benefits",t:"What do sponsors get?",q:"benefits|what do sponsors get|return|roi|logo placement|what do i get",a:"Depending on the tier, your logo goes on our car, our team uniforms, our pit display and this website, in front of judges, other teams and visitors.",r:["tiers","sponsor"]},
+{id:"money",t:"What is the money for?",q:"what is the money for|budget|spend|funding|where does the money go",a:"Sponsorship pays for materials and parts, our pit display, team kit and transport to competitions.",r:["sponsor","tiers"]},
+// Community, other
+{id:"sustain",t:"Sustainability",q:"sustainability|sustainable|environment|green|eco|carbon|emissions",a:"We tested in CFD and FEA instead of building physical prototypes, so the car was machined only once. We shortened the wings to fit the model block instead of adding heavy 3D prints, shared a coach to competitions, chose a local uniform shop, wear sustainable cotton hoodies and built a reusable pit display.",r:["community"]},
+{id:"community",t:"Community work",q:"community|help others|younger students|handover|mentor|advice",a:"We're putting together a handover pack for next year's teams, and want to help younger students get started with Fusion and CFD. You can ask us questions here or by email.",r:["sustain","contact"]},
+{id:"contact",t:"How do I contact you?",q:"contact|email|get in touch|reach you|message you|talk to you",a:"Email us at abhir.rao@saintolaves.net, or use the Email Team Electro button at the bottom of the page.",r:["sponsor"]},
+{id:"game",t:"Electro Dash game",q:"game|electro dash|play|how do i play|controls",a:"Electro Dash is our racing game. Steer Vision MkIII with the arrow keys or A and D (or tap the left and right of the screen on a phone), collect gold coins for +10 and dodge potholes, which cost 20. Your score at the finish line is your result. Press Play in the menu to have a go!",r:["car"]},
+{id:"join",t:"Can I join a team?",q:"join|start a team|how do i enter|register|sign up",a:"STEM Racing teams are usually entered through a school. Ask a teacher, and visit stemracing.com for how to register. We're happy to share tips, so ask us anything!",r:["what","classes"]},
+{id:"hello",t:"Hello",q:"hi|hello|hey|good morning|good afternoon|yo",a:"Hi! I can answer questions about STEM Racing rules, how the competition works and Team Electro. What would you like to know?",r:["what","weight","sponsors"]},
+{id:"thanks",t:"Thanks",q:"thanks|thank you|cheers|great|cool|awesome",a:"You're welcome! Anything else you'd like to know?",r:["sponsor","game"]}
+];
+
+/* ---------- Matching ---------- */
+const STOP=new Set("a an the is are was were be to of and or in on at for with by it its this that what whats which who how do does did can could i you your we our my me us there their they them about tell please much many any some if than then so as from into up out".split(" "));
+const SYN={heavy:"weight",weigh:"weight",weighs:"weight",mass:"weight",grams:"weight",gram:"weight",g:"weight",lightest:"weight",long:"length",longest:"length",short:"length",wide:"width",widest:"width",narrow:"width",sponsoring:"sponsor",sponsorship:"sponsor",sponsors:"sponsor",sponsored:"sponsor",colour:"colours",color:"colours",colors:"colours",wing:"wings",wheel:"wheels",tyre:"wheels",tires:"wheels",tyres:"wheels",axle:"axles",guide:"guides",eyelet:"eyelets",rule:"rules",regulation:"rules",regulations:"rules",regs:"rules",reg:"rules",fast:"speed",quick:"speed",quickest:"speed",fastest:"speed",mk3:"mkiii",cartridges:"cartridge",canister:"cartridge",co2:"cartridge",mail:"email",phone:"contact",price:"cost",prices:"cost",costs:"cost",tier:"tiers",member:"members",people:"members",team:"team"};
+const norm=w=>{w=w.toLowerCase().replace(/[^a-z0-9&.\-]/g,'');if(SYN[w])return SYN[w];if(w.length>4&&w.endsWith('s')&&!w.endsWith('ss'))w=w.slice(0,-1);return SYN[w]||w};
+const toks=s=>s.toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9&.\-]+/).filter(Boolean).map(norm).filter(w=>w&&!STOP.has(w));
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>1)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]};
+const DOCS=KB.map(e=>({e,phr:e.q.split('|').map(p=>p.trim().toLowerCase()),set:new Set(toks(e.q+' '+e.t))}));
+const DF={};DOCS.forEach(d=>d.set.forEach(w=>DF[w]=(DF[w]||0)+1));
+const VOCAB=Object.keys(DF);
+const idf=w=>Math.log(1+DOCS.length/(DF[w]||1));
+function fix(w){if(DF[w]||w.length<5)return w;let best=w,bd=2;for(const v of VOCAB){if(v.length<4)continue;const d=lev(w,v);if(d<bd){bd=d;best=v}}return best}
+function rank(text){
+  const raw=text.toLowerCase().trim();const qt=toks(text).map(fix);if(!qt.length)return[];
+  return DOCS.map(d=>{let s=0;qt.forEach(w=>{if(d.set.has(w))s+=idf(w)});d.phr.forEach(p=>{if(p.length>3&&raw.includes(p))s+=2+p.split(' ').length})
+    return{e:d.e,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+}
+
+/* ---------- Rule checker for numbers ---------- */
+const CHECKS=[
+ {k:/(cartridge|canister)/,u:"mm",min:30,max:40,n:"cartridge height",rule:"D5.1",pen:"5 points per mm"},
+ {k:/rear wing.*(height|high|above)|(height|high).*rear wing/,u:"mm",min:35.0001,max:Infinity,n:"rear wing underside height",rule:"D8.5",pen:"10 points, performance rule",note:"That is measured from the track to the bottom of the wing."},
+ {k:/(span)/,u:"mm",min:60,max:Infinity,n:"wing span",rule:"D7.6 / D8.6",pen:"5 points"},
+ {k:/(chord)/,u:"mm",min:15,max:30,n:"wing chord",rule:"D7.6 / D8.6",pen:"5 points"},
+ {k:/(thick)/,u:"mm",min:5,max:15,n:"wing thickness",rule:"D7.6 / D8.6",pen:"5 points"},
+ {k:/(guide|eyelet|opening)/,u:"mm",min:3.5,max:6,n:"tether guide opening",rule:"D9.2",pen:"5 points"},
+ {k:/(wide|width)/,u:"mm",min:0,max:90,n:"width",rule:"D3.5",pen:"5 points per mm"},
+ {k:/(long|length)/,u:"mm",min:170,max:210,n:"length",rule:"D3.4",pen:"5 points per mm"},
+ {k:/(weigh|weight|heavy|mass|light|\dg\b|\d g\b|gram)/,u:"g",min:60,max:Infinity,n:"weight",rule:"D3.6",pen:"10 points per gram, plus ballast; performance rule",note:"Measured without the CO₂ cartridge."}
+];
+function check(text){
+  const t=text.toLowerCase();const m=t.match(/(\d+(?:\.\d+)?)\s*(mm|cm|g|grams?|kg)?/);if(!m)return null;
+  let v=parseFloat(m[1]);const unit=m[2]||'';if(!unit)return null;
+  for(const c of CHECKS){ if(!c.k.test(t))continue;
+    if(c.u==='mm'&&unit==='cm')v*=10; if(c.u==='g'&&unit==='kg')v*=1000;
+    if(c.u==='g'&&/mm|cm/.test(unit))continue; if(c.u==='mm'&&/^(g|grams?|kg)$/.test(unit))continue;
+    const ok=v>=c.min&&v<=c.max;
+    const lim=c.max===Infinity?(c.min===35.0001?'more than 35 mm':`at least ${c.u==='g'?c.min.toFixed(1):c.min} ${c.u}`):c.min===0?`${c.max} ${c.u} or less`:`${c.min}–${c.max} ${c.u}`;
+    return{a:(ok?`Yes, ${v} ${c.u} is within the rule.`:`No, ${v} ${c.u} breaks the rule.`)+` The ${c.n} must be ${lim}.`+(c.note?' '+c.note:'')+' Limits are absolute (D2.7.1).',rule:`${c.rule} · ${ok?'passes':'penalty: '+c.pen}`};
+  }
+  return null;
+}
+
+/* ---------- Chat UI ---------- */
+const chat=document.getElementById('chat'),log=document.getElementById('log'),form=document.getElementById('ask-form'),q=document.getElementById('q'),openBtn=document.getElementById('chatBtn');
+let started=false;
+function add(cls,text,rule){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;if(rule){const r=document.createElement('span');r.className='rule';r.textContent=rule;d.appendChild(r)}log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function chips(ids){const w=document.createElement('div');w.className='chips';ids.forEach(id=>{const e=KB.find(x=>x.id===id);if(!e)return;const b=document.createElement('button');b.type='button';b.textContent=e.t;b.addEventListener('click',()=>{add('me',e.t);answer(e)});w.appendChild(b)});log.appendChild(w);log.scrollTop=log.scrollHeight}
+function answer(e){setTimeout(()=>{add('bot',e.a,e.rule);if(e.r)chips(e.r.slice(0,3))},180)}
+function ask(text){
+  add('me',text);
+  const c=check(text);if(c){setTimeout(()=>{add('bot',c.a,c.rule);chips(['absolute','performance','weight'].filter(Boolean))},180);return}
+  const r=rank(text);
+  if(r.length&&r[0].s>=1.6){answer(r[0].e);return}
+  setTimeout(()=>{add('bot',"I'm not sure about that one. Try rephrasing, pick a topic below, or email us at abhir.rao@saintolaves.net.");chips(r.length?r.slice(0,3).map(x=>x.e.id):['what','weight','sponsors'])},180);
+}
+function openChat(){chat.classList.add('open');openBtn.style.display='none';if(!started){started=true;add('bot',KB.find(e=>e.id==='hello').a);chips(['weight','dev','sponsors'])}setTimeout(()=>q.focus(),50)}
+function closeChat(){chat.classList.remove('open');openBtn.style.display='';openBtn.focus()}
+document.querySelectorAll('[data-open-chat]').forEach(b=>b.addEventListener('click',openChat));
+document.getElementById('chatClose').addEventListener('click',closeChat);
+chat.addEventListener('keydown',e=>{if(e.key==='Escape')closeChat()});
+form.addEventListener('submit',e=>{e.preventDefault();const t=q.value.trim();if(!t)return;q.value='';ask(t)});
+window.electroAsk=t=>{const c=check(t);if(c)return c.a;const r=rank(t);return r.length&&r[0].s>=1.6?r[0].e.id:'(no match)'};
+}
+</script>
+</body>
+</html>
