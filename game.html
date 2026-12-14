@@ -59,7 +59,7 @@ canvas{display:block;width:100%;height:100%}
   <div class="side left">
     <a href="index.html" style="font-weight:600;text-decoration:none">← Back to Team Electro</a>
     <h1 style="font-size:72px;font-weight:800">Electro<br><span style="color:var(--ice)">Dash</span></h1>
-    <p>Race Vision MkIII through three classes, just like STEM Racing. Finish a class to unlock the next. It gets faster the further you go.</p>
+    <p>Race Vision MkIII in three classes, just like STEM Racing: pick Entry, Development or Professional. It gets faster the further you go.</p>
     <div><h2 style="font-size:24px;color:var(--ice);margin-bottom:8px">How to steer</h2>
       <p><b style="color:#fff">Keyboard:</b> ← → arrows or A and D. P or Esc pauses.</p>
       <p><b style="color:#fff">Phone:</b> touch and drag, or hold the left or right side of the track.</p></div>
@@ -117,9 +117,9 @@ canvas{display:block;width:100%;height:100%}
 const W=420,H=720,ROAD_L=50,ROAD_R=370,KERB=10,IN_L=ROAD_L+KERB,IN_R=ROAD_R-KERB,LANES=[110,210,310];
 const CAR_W=54,CAR_H=151,CAR_Y=H-190,COIN=10,HIT=20,SAVE='electroDash2';
 const CLASSES={
- entry:{name:'Entry',desc:'Coins and potholes. No strike limit.',seed:15122026,len:15000,v0:250,v1:560,gap:[260,420],rivals:0,oil:0,strikes:Infinity,holes:1},
- dev:{name:'Development',desc:'Faster, with rival cars and oil. 5 strikes.',seed:2026271,len:18000,v0:300,v1:680,gap:[230,370],rivals:1500,oil:.22,strikes:5,holes:1.3},
- pro:{name:'Professional',desc:'Flat out. More rivals, more oil. 3 strikes.',seed:9999,len:21000,v0:350,v1:820,gap:[200,320],rivals:950,oil:.32,strikes:3,holes:1.6}
+ entry:{name:'Entry',desc:'Coins and potholes. No strike limit.',seed:15122026,len:15000,v0:330,v1:700,gap:[260,420],rivals:0,oil:0,strikes:Infinity,holes:1},
+ dev:{name:'Development',desc:'Faster, with rival cars and oil. 5 strikes.',seed:2026271,len:18000,v0:390,v1:840,gap:[240,380],rivals:1500,oil:.22,strikes:5,holes:1.3},
+ pro:{name:'Professional',desc:'Flat out. More rivals, more oil. 3 strikes.',seed:9999,len:21000,v0:450,v1:1000,gap:[220,340],rivals:950,oil:.32,strikes:3,holes:1.6}
 };
 const ORDER=['entry','dev','pro'],RIVAL_COLS=['#e63946','#f28c28','#8e44ad','#2e8b57'];
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
@@ -130,7 +130,7 @@ const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect();dpr=Math.min
 /* saved progress */
 function load(){let d={best:{},unlocked:['entry']};try{const s=JSON.parse(localStorage.getItem(SAVE)||'null');if(s&&s.best&&Array.isArray(s.unlocked))d=s;else{const old=parseInt(localStorage.getItem('electroDashBest'));if(old)d.best.entry=old}}catch(_){}return d}
 function save(d){try{localStorage.setItem(SAVE,JSON.stringify(d))}catch(_){}}
-let P=load();
+let P=load();P.unlocked=['entry','dev','pro'];
 
 /* same course every run for each class */
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -179,7 +179,7 @@ function update(dt){
   const top=c.v0+(c.v1-c.v0)*Math.pow(f,1.15);S.speed+=(top*(S.slow>0?.6:1)-S.speed)*Math.min(1,dt*2.5);
   S.slow=Math.max(0,S.slow-dt);S.grace=Math.max(0,(S.grace||0)-dt);S.wob=Math.max(0,S.wob-dt);S.oil=Math.max(0,S.oil-dt);S.drift*=Math.pow(.25,dt);
   S.dist+=S.speed*dt;S.scroll=(S.scroll+S.speed*dt)%96;
-  let k=(keys.arrowleft||keys.a?-1:0)+(keys.arrowright||keys.d?1:0);const rev=S.oil>0?-1:1,steer=420+180*f;
+  let k=(keys.arrowleft||keys.a?-1:0)+(keys.arrowright||keys.d?1:0);const rev=S.oil>0?-1:1,steer=(480+200*f)*(c.v1/700)**.5;
   if(k)S.x+=k*rev*steer*dt;else if(S.target!==null){const d=(S.target-S.x)*rev;S.x+=Math.sign(d)*Math.min(Math.abs(d),(steer+100)*dt)}
   S.x+=S.drift*dt;S.x=Math.max(IN_L+CAR_W/2,Math.min(IN_R-CAR_W/2,S.x));
   const hx=19,top0=CAR_Y+12,bot0=CAR_Y+CAR_H-12,sy=y=>CAR_Y+CAR_H/2-(y-S.dist);
@@ -246,13 +246,13 @@ function pause(){S.state='paused';show('pauseScr');$('resumeBtn').focus()}
 function resume(){show(null);S.state='run';last=performance.now()}
 function end(){
   const fin=S.state==='done',prev=P.best[cls];let unlocked='';
-  if(fin){if(prev==null||S.score>prev)P.best[cls]=S.score;const nx=ORDER[ORDER.indexOf(cls)+1];if(nx&&!P.unlocked.includes(nx)){P.unlocked.push(nx);unlocked=CLASSES[nx].name}save(P)}
+  if(fin){if(prev==null||S.score>prev)P.best[cls]=S.score;save(P)}
   $('endTag').textContent=fin?S.c.name.toUpperCase()+' · FINISH!':S.c.name.toUpperCase()+' · DID NOT FINISH';
   $('endTitle').textContent=fin?(prev==null||S.score>prev?(prev==null?'Your score':'New best!'):'Your score'):'Out of strikes';
   $('endScore').textContent=fin?S.score:'DNF';
   $('endBest').textContent=fin?(prev!=null&&S.score>prev?`Previous best: ${prev}`:`Best: ${P.best[cls]}`):`You had ${S.score} points, but only finishers score.`;
   $('endUnlock').hidden=!unlocked;$('endUnlock').textContent=unlocked?`${unlocked} class unlocked!`:'';
-  const nx=ORDER[ORDER.indexOf(cls)+1];$('nextBtn').hidden=!(fin&&nx&&P.unlocked.includes(nx));if(nx)$('nextBtn').textContent=`Try ${CLASSES[nx].name}`;
+  const nx=ORDER[ORDER.indexOf(cls)+1];$('nextBtn').hidden=!nx;if(nx)$('nextBtn').textContent=`Try ${CLASSES[nx].name}`;
   $('stCoins').textContent=`${S.coins}/${S.total}`;$('stCombo').textContent='×'+S.bestMult;$('stHits').textContent=S.hits;$('stTime').textContent=S.t.toFixed(1);
   sideBest();show('endScr');$('againBtn').focus()}
 $('againBtn').addEventListener('click',()=>start());$('restartBtn').addEventListener('click',()=>start());
