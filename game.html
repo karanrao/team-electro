@@ -49,6 +49,9 @@ canvas{display:block;width:100%;height:100%}
 .cls:disabled{opacity:.5;cursor:not-allowed}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:340px}
 .stats div{border:1px solid #2a3236;border-radius:12px;padding:8px}.stats b{display:block;font:800 26px/1 'Saira Condensed',sans-serif}.stats span{font-size:11px;color:var(--soft)}
+#fireBtn{position:absolute;right:14px;bottom:24px;width:72px;height:72px;border-radius:50%;border:3px solid #ffb347;background:conic-gradient(rgba(255,159,28,.85) var(--p,100%),rgba(11,13,14,.85) 0);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none}
+#fireBtn small{font:700 12px Figtree,sans-serif}
+#fireBtn:disabled{border-color:#5d676b;cursor:default}
 #count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 120px 'Saira Condensed',sans-serif;color:var(--ice);text-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 @media(max-width:980px){.page{grid-template-columns:1fr;padding:8px;justify-items:center}.side{display:none}#stage{height:calc(100vh - 16px)}}
@@ -61,8 +64,8 @@ canvas{display:block;width:100%;height:100%}
     <h1 style="font-size:72px;font-weight:800">Electro<br><span style="color:var(--ice)">Dash</span></h1>
     <p>Race Vision MkIII in three classes, just like STEM Racing: pick Entry, Development or Professional. It gets faster the further you go.</p>
     <div><h2 style="font-size:24px;color:var(--ice);margin-bottom:8px">How to steer</h2>
-      <p><b style="color:#fff">Keyboard:</b> ← → arrows or A and D. P or Esc pauses.</p>
-      <p><b style="color:#fff">Phone:</b> touch and drag, or hold the left or right side of the track.</p></div>
+      <p><b style="color:#fff">Keyboard:</b> ← → arrows or A and D. <b style="color:#ffb347">Z</b> fires the flamethrower. P or Esc pauses.</p>
+      <p><b style="color:#fff">Phone:</b> touch and drag, or hold the left or right side of the track. Tap the flame button to fire.</p></div>
   </div>
 
   <div id="stage">
@@ -75,6 +78,7 @@ canvas{display:block;width:100%;height:100%}
       </div>
       <div class="chips"><span id="combo">Combo ×1</span><span id="strikes"></span><span id="oilTag" hidden>OIL! Steering reversed</span></div>
     </div>
+    <button type="button" id="fireBtn" aria-label="Flamethrower (Z)"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="#ff9f1c"/><path d="M12 12c.6 2 2.5 2.8 2.5 5a2.5 2.5 0 0 1-5 0c0-1.5.8-2.5 2.5-5z" fill="#ffe27a"/></svg><small>Z</small></button>
     <div id="count" hidden></div>
 
     <div class="over" id="startScr">
@@ -108,6 +112,7 @@ canvas{display:block;width:100%;height:100%}
     <div class="legend"><span class="ic"><svg width="38" height="24" aria-hidden="true"><ellipse cx="19" cy="12" rx="17" ry="10" fill="#121517" stroke="#3d464a" stroke-width="3"/></svg></span><p><b style="color:#fff">Pothole</b> −20 and a strike.</p></div>
     <div class="legend"><span class="ic"><svg width="20" height="34" aria-hidden="true"><rect x="3" y="2" width="14" height="30" rx="4" fill="#e63946"/></svg></span><p><b style="color:#fff">Rival car</b> −20 and a strike. They change lanes!</p></div>
     <div class="legend"><span class="ic"><svg width="38" height="24" aria-hidden="true"><ellipse cx="19" cy="12" rx="17" ry="10" fill="#2a1f3d"/><ellipse cx="14" cy="9" rx="6" ry="3" fill="#8f6fd1"/></svg></span><p><b style="color:#fff">Oil</b> makes you slide, with steering reversed for a moment.</p></div>
+    <div class="legend"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="#ff9f1c"/><path d="M12 12c.6 2 2.5 2.8 2.5 5a2.5 2.5 0 0 1-5 0c0-1.5.8-2.5 2.5-5z" fill="#ffe27a"/></svg></span><p><b style="color:#fff">Flamethrower (Z)</b> burns oil just ahead so you can drive over it: +5 each. It needs about 2 seconds to recharge.</p></div>
     <div class="best" id="bestSide"></div>
   </div>
 </div>
@@ -151,20 +156,23 @@ function build(c){
 
 let S,cls='entry';
 function reset(){const c=CLASSES[cls],b=build(c);
-  S={c,dist:0,speed:c.v0,x:LANES[1],target:null,score:0,coins:0,streak:0,bestMult:1,hits:0,wob:0,slow:0,oil:0,drift:0,t:0,items:b.items,rivals:b.rivals,fx:[],state:'ready',scroll:0};
+  S={c,dist:0,speed:c.v0,x:LANES[1],target:null,score:0,coins:0,streak:0,bestMult:1,hits:0,wob:0,slow:0,oil:0,drift:0,t:0,fire:0,heat:0,burnt:0,items:b.items,rivals:b.rivals,fx:[],state:'ready',scroll:0};
   S.total=S.items.filter(i=>i.k==='c').length;hud()}
 const mult=()=>Math.min(4,1+Math.floor(S.streak/4));
 function hud(){$('score').textContent=S.score;$('prog').style.width=Math.min(100,S.dist/S.c.len*100)+'%';$('clsName').textContent=S.c.name.toUpperCase()+' · TO THE FINISH';
   const m=mult();$('combo').textContent='Combo ×'+m;
   $('strikes').textContent=S.c.strikes===Infinity?`Hits ${S.hits}`:`Strikes ${Math.min(S.hits,S.c.strikes)}/${S.c.strikes}`;
-  $('oilTag').hidden=!(S.oil>0)}
+  $('oilTag').hidden=!(S.oil>0);const fb=$('fireBtn');fb.disabled=S.heat>0;fb.style.setProperty('--p',(1-S.heat/2.2)*100+'%')}
 
 /* input */
 const keys={};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowleft','arrowright','a','d'].includes(k)){keys[k]=1;e.preventDefault()}
+  if(k==='z'){fire();e.preventDefault()}
   if(k==='p'||k==='escape'){if(S.state==='run')pause();else if(S.state==='paused')resume()}});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
 const stage=$('stage');const px=e=>{const r=cv.getBoundingClientRect();return(e.clientX-r.left)/r.width*W};
+function fire(){if(S.state!=='run'||S.heat>0)return;S.fire=.7;S.heat=2.2}
+$('fireBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fire()});
 stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.over:not([hidden])'))return;S.target=px(e);try{stage.setPointerCapture(e.pointerId)}catch(_){}});
 stage.addEventListener('pointermove',e=>{if(S.target!==null)S.target=px(e)});
 ['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,()=>{S.target=null}));
@@ -177,17 +185,18 @@ function hit(x,y){if(S.grace>0)return;S.grace=1;S.hits++;S.streak=0;S.score=Math
 function update(dt){
   const c=S.c,f=Math.min(1,S.dist/c.len);S.t+=dt;
   const top=c.v0+(c.v1-c.v0)*Math.pow(f,1.15);S.speed+=(top*(S.slow>0?.6:1)-S.speed)*Math.min(1,dt*2.5);
-  S.slow=Math.max(0,S.slow-dt);S.grace=Math.max(0,(S.grace||0)-dt);S.wob=Math.max(0,S.wob-dt);S.oil=Math.max(0,S.oil-dt);S.drift*=Math.pow(.25,dt);
+  S.slow=Math.max(0,S.slow-dt);S.fire=Math.max(0,S.fire-dt);S.heat=Math.max(0,S.heat-dt);S.grace=Math.max(0,(S.grace||0)-dt);S.wob=Math.max(0,S.wob-dt);S.oil=Math.max(0,S.oil-dt);S.drift*=Math.pow(.25,dt);
   S.dist+=S.speed*dt;S.scroll=(S.scroll+S.speed*dt)%96;
   let k=(keys.arrowleft||keys.a?-1:0)+(keys.arrowright||keys.d?1:0);const rev=S.oil>0?-1:1,steer=(480+200*f)*(c.v1/700)**.5;
   if(k)S.x+=k*rev*steer*dt;else if(S.target!==null){const d=(S.target-S.x)*rev;S.x+=Math.sign(d)*Math.min(Math.abs(d),(steer+100)*dt)}
   S.x+=S.drift*dt;S.x=Math.max(IN_L+CAR_W/2,Math.min(IN_R-CAR_W/2,S.x));
   const hx=19,top0=CAR_Y+12,bot0=CAR_Y+CAR_H-12,sy=y=>CAR_Y+CAR_H/2-(y-S.dist);
-  for(const it of S.items){if(it.done)continue;const y=sy(it.y);
+  if(S.fire>0)for(const it of S.items){if(it.k!=='o'||it.hit||it.burnt)continue;const y=sy(it.y);if(y>CAR_Y-230&&y<CAR_Y+20&&Math.abs(it.x-S.x)<75){it.burnt=true;it.bt=0;S.burnt++;S.score+=5;S.fx.push({x:it.x,y,t:0,txt:'BURNT +5',c:'#ffb347'})}}
+  for(const it of S.items){if(it.burnt)it.bt=(it.bt||0)+dt;if(it.done)continue;const y=sy(it.y);
     if(y>H+60){it.done=true;if(it.k==='c'&&!it.got){S.streak=0}continue}
     if(y<-60)continue;
     if(it.k==='c'){if(Math.abs(it.x-S.x)<hx+14&&y>top0-14&&y<bot0+14){it.done=it.got=true;const m=mult();S.score+=COIN*m;S.coins++;S.streak++;S.bestMult=Math.max(S.bestMult,mult());S.fx.push({x:it.x,y,t:0,txt:'+'+COIN*m,c:'#ffe27a'})}}
-    else if(!it.hit&&Math.abs(it.x-S.x)<hx+20&&y>top0-12&&y<bot0+12){it.hit=true;
+    else if(!it.hit&&!it.burnt&&Math.abs(it.x-S.x)<hx+20&&y>top0-12&&y<bot0+12){it.hit=true;
       if(it.k==='h'){hit(S.x,CAR_Y)}else{S.oil=1.1;S.drift=(S.x<210?1:-1)*170;S.fx.push({x:S.x,y:CAR_Y,t:0,txt:'OIL!',c:'#d7b4ff'})}}
   }
   for(const v of S.rivals){if(v.gone)continue;const wy=v.y0+150*S.t,y=sy(wy);v.sy=y;
@@ -224,8 +233,14 @@ function draw(){
   for(const it of S.items){const y=CAR_Y+CAR_H/2-(it.y-S.dist);if(y<-50||y>H+50)continue;
     if(it.k==='c'){if(it.got)continue;ctx.beginPath();ctx.arc(it.x,y,15,0,7);ctx.fillStyle='#e8b923';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff2b0';ctx.stroke();ctx.beginPath();ctx.arc(it.x,y,8,0,7);ctx.strokeStyle='#b8860b';ctx.lineWidth=2;ctx.stroke()}
     else if(it.k==='h'){ctx.save();ctx.translate(it.x,y);ctx.beginPath();ctx.ellipse(0,0,27,17,0,0,7);ctx.fillStyle='#3d464a';ctx.fill();ctx.beginPath();ctx.ellipse(0,1,22,13,0,0,7);ctx.fillStyle=it.hit?'#2a2f31':'#121517';ctx.fill();ctx.strokeStyle='#5d676b';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-27,0);ctx.lineTo(-36,-5);ctx.moveTo(24,6);ctx.lineTo(34,10);ctx.stroke();ctx.restore()}
+    else if(it.burnt){ctx.save();ctx.translate(it.x,y);ctx.globalAlpha=Math.max(.25,1-it.bt);ctx.beginPath();ctx.ellipse(0,0,30,19,0,0,7);ctx.fillStyle='#55504a';ctx.fill();if(it.bt<.6){ctx.globalAlpha=1-it.bt/.6;ctx.fillStyle='#ff9f1c';for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(i*10-6,4);ctx.lineTo(i*10,-14-Math.random()*10);ctx.lineTo(i*10+6,4);ctx.fill()}}ctx.restore()}
     else{ctx.save();ctx.translate(it.x,y);ctx.beginPath();ctx.ellipse(0,0,30,19,0,0,7);ctx.fillStyle='#2a1f3d';ctx.fill();ctx.beginPath();ctx.ellipse(-8,-5,11,5,-.3,0,7);ctx.fillStyle='#8f6fd1';ctx.fill();ctx.beginPath();ctx.ellipse(10,4,7,3,.2,0,7);ctx.fillStyle='#4fb3c9';ctx.fill();ctx.restore()}}
   for(const v of S.rivals){if(!v.gone&&v.sy!==undefined&&v.sy>-140&&v.sy<H+120)rival(v)}
+  if(S.fire>0){const a=Math.min(1,S.fire/.15);ctx.save();ctx.translate(S.x,CAR_Y+6);ctx.globalCompositeOperation='lighter';
+    for(let i=0;i<26;i++){const d=Math.random()*210,w=8+d*.22,xx=(Math.random()-.5)*w*1.4,r=10+Math.random()*12+d*.05;
+      const gr=ctx.createRadialGradient(xx,-d,0,xx,-d,r);gr.addColorStop(0,`rgba(255,240,170,${.9*a})`);gr.addColorStop(.45,`rgba(255,140,30,${.7*a})`);gr.addColorStop(1,'rgba(220,40,0,0)');
+      ctx.fillStyle=gr;ctx.beginPath();ctx.arc(xx,-d,r,0,7);ctx.fill()}
+    ctx.restore()}
   ctx.save();ctx.translate(S.x,CAR_Y+CAR_H/2);let rot=0;if(S.wob>0)rot+=Math.sin(S.wob*30)*.12*S.wob/.6;if(S.oil>0)rot+=Math.sin(S.t*14)*.09;ctx.rotate(rot);
   ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=12;ctx.shadowOffsetY=6;if(S.grace>0&&Math.floor(S.grace*10)%2)ctx.globalAlpha=.45;
   if(carImg.complete&&carImg.naturalWidth)ctx.drawImage(carImg,-CAR_W/2,-CAR_H/2,CAR_W,CAR_H);else{ctx.fillStyle='#0B0D0E';ctx.fillRect(-CAR_W/2,-CAR_H/2,CAR_W,CAR_H)}ctx.restore();
